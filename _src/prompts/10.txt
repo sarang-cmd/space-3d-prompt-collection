@@ -1,0 +1,53 @@
+Create a maximum-ambition Three.js portrait of a millisecond pulsar: a city-sized neutron star spinning 625 times every second, two blasts of radiation sweeping from its magnetic poles like a lighthouse, and the viewer hanging just outside the light cylinder as a beam swings toward the camera. This must not be a glowing ball with two spotlights, a planet with a searchlight, a textbook arrow, or a swirl hiding the star. It is nature's most precise clock and strongest magnet, as a place.
+
+The goal is countable: one star 24 km across, two beams, 1,200 glowing field-line strands and 60,000 plasma sparks crawling along them. The signature system is the lighthouse: two opposed beams locked to the magnetic axis, tilted 40 degrees from the spin axis, so each sweeps a wide cone as the star turns. The signature material is the neutron star surface: ionized iron crust, blazing polar caps and molten cracks, bent by gravity so more than half of it shows at once. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - THE LIGHTHOUSE ALREADY TURNING
+- Open just outside the light cylinder in the equatorial plane: the neutron star sits small, blue-white and searing left of centre, polar caps blazing.
+- One beam swings toward the camera, a tight cone of pale violet-white light with a hot core, a faint halo and spiral ribs.
+- Curved field lines arc from the poles and close around the equator, dotted with sparks; beyond them a filamentary supernova remnant breathes in rust and teal.
+- The Milky Way slants across a star field; far lower right, on a dark planet, a small dish array tracks the star. Light comes only from the pulsar and the remnant. No menus, titles, loading screen or reveal.
+
+#### THE LIGHTHOUSE BEAMS - TWO CONES ON A TILTED AXIS
+- Each beam starts at a polar cap about 2 km wide and opens to a 15 degree half-angle, with a hard bright core and soft skirt.
+- The beam axis follows the magnetic axis, tilted 40 degrees from the spin axis; an axis line and equator ring show only with the field overlay on.
+- The sweep is the show: the cone crosses the camera every rotation, flooding the frame for a beat, then leaves the field lines dim.
+- Spiral ribs wrap the beams because the emission region lags the rotation. When a beam sweeps the observer planet, its dish lights pulse.
+
+#### THE NEUTRON STAR AND MAGNETOSPHERE
+- The crust is a 12 km sphere of cracked iron plates, hot spots and molten seams, polar caps feeding the beams.
+- About 1,200 field-line strands arc out to the light cylinder; closed lines hold plasma sparks, open lines carry them away.
+- The light cylinder is a luminous boundary at 76,000 km, where corotating field lines would reach light speed; the field bends back there into a thin current sheet.
+
+#### THE HONEST PHYSICS - WHAT IS REAL AND WHAT IS SCALED
+- Real values: a spin period of 1.6 milliseconds means 625 rotations per second, and the equator moves at about 0.157 times the speed of light.
+- The light cylinder radius is c times period over two pi, about 76,000 km; corotating beams cannot exist beyond it.
+- Surface gravity is about 200 billion times Earth's, and light bends enough that more than half the star shows at once; the limb shader bends the view to match.
+- The beams are radio emission from open field lines, drawn pale violet-white so the geometry reads. Real spin is too fast for the eye, so the scene runs slow; readouts show the slow-motion factor, period and beam tilt.
+
+#### MOTION IN MANY SYSTEMS
+- At the default slow-motion factor of 1/500, one rotation takes 0.8 seconds, and the beams sweep with it.
+- Plasma sparks crawl along closed field lines in 1 second loops, bunching at the polar caps.
+- The current sheet ripples every 2 to 3 seconds; field lines shiver with the rotation.
+- The remnant's inner shell pulses every 30 seconds while filaments creep outward.
+- The distant dish array flashes in time with the pulses it receives; star sparkles twinkle out of phase.
+
+#### LIVING DETAIL AND SCALE
+- The observer planet is the human story: a dark rocky world in the corner, a dozen dishes, a lit hut and a cable, flashing together when the pulse arrives.
+- A thin 24 km scale ring sits around the star; the pulsar is smaller than a city.
+- A research probe drifts near the light cylinder, its lights dimming when a beam sweeps past and recovering after.
+
+#### CONTROLS AND CAMERAS
+- Compact controls only: slow-motion factor, beam tilt from 10 to 90 degrees, field-line overlay, remnant brightness and photo mode.
+- Camera presets: beam crossing hero, polar cap close-up, light cylinder edge, remnant wide shot, observer planet view and top-down spin axis.
+- Orbit, pan and zoom work immediately with soft inertia; reset returns to the exact opening view.
+- Beam tilt decides when the beam crosses the camera; a readout explains the sweep.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Field lines are merged tube geometry with a flow shader; 1,200 strands cost a few draw calls, and sparks are GPU points sliding along them.
+- Beams are nested additive shader cones, not volumetric raymarches; the crust is one sphere with a procedural crack shader and a bent-view limb glow.
+- LOD tiers: far collapses field lines to a few glowing shells, mid shows all strands, near adds sparks and crust detail.
+- devicePixelRatio clamped to 2. The quality selector cuts sparks, remnant filaments and star density before beam geometry, the crust material or the bent-view limb.
+- Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a dead star turned into a clock so precise it feels like the heartbeat of the galaxy.

@@ -1,0 +1,53 @@
+Create a maximum-ambition Three.js collision of two spiral galaxies at the height of their merger: the Antennae, two ruined whirlpools of stars with immense tidal tails flung out like insect feelers, a bridge of debris between the nuclei, and pink starburst knots igniting where the gas meets. This must not be two spiral sprites drifting past, a screensaver of dots, a particle demo on black, or a photograph on a plane. It is a billion stars' worth of structure, alive in three dimensions.
+
+The goal is the visible impression of a billion stars carried by about 220,000: instanced stars across both discs and tails, each with its own age, colour and orbit, over shader star fields that imply the rest. Build the merger from a restricted three-body precomputation: release every star into the combined gravity of both nuclei, integrate for a few hundred million years, and let the tails and bridge fall out of the physics. The signature system is the tidal architecture; the signature material is granulated starlight: cool blue-white arms, amber bulges, hot pink-red knots. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - TWO GALAXIES IN ONE BREATH
+- Open on the full merger from just above the orbital plane: two bright nuclei left and right of centre, each wrapped in a torn halo of stars, a glowing bridge of debris between them.
+- The northern tail curls out through the top of the frame; the southern tail sweeps down and left, thick with young blue clusters. Neither tail ends inside the frame.
+- Edge to edge behind them: a deep field of faint galaxies in warm and cool tones, and a sparse veil of foreground stars.
+- Light comes only from the nuclei and the starburst knots; dust lanes read as dark absorption. No menus, loading screen or reveal.
+
+#### THE TIDAL ARCHITECTURE - GRAVITY DRAWS THE PICTURE
+- Each galaxy starts as a disc of 110,000 stars: a warm bulge, blue-white spiral arms, and a young population that burns bright and dies fast.
+- The discs pass on a near-radial encounter; tidal forces pull out both tails, the bridge and faint shells. Scrubbing backwards unwinds them cleanly.
+- About 3,000 starburst knots glow where the gas discs overlap, each pulsing and fading from pink to red.
+- A dust layer of 2,000 dark filaments sits in front of the stars, torn by the same gravity, silhouetted against the bulge.
+- The nuclei orbit each other while their separation shrinks with every step of the timeline.
+
+#### THE STARLIGHT MATERIAL - AGED, GRANULAR, ALIVE
+- Stars are points with temperature-derived colour: blue-white for young hot stars, yellow for the bulge, orange-red giants as beads. No uniform white dots.
+- The bulge is a dense warm core with a soft bloom that spills into the inner arms.
+- Starburst knots glow from inside, rimmed by darker dust, and light the debris around them.
+- The deep field is a procedural spread of tiny galaxies with no visible repetition; the palette stays luminous, never murky.
+
+#### THE HONEST PHYSICS - WHAT IS REAL AND WHAT IS SCALED
+- The discs pass at about 500 km/s with nuclei tens of thousands of light years apart. The real collision takes about 400 million years to reach starburst peak, compressed into a scrub-able timeline.
+- Star paths come from a restricted three-body plus dark-matter halo potential. A live N-body run of 220,000 stars is out of reach in a browser, so paths are precomputed and played back by time.
+- Colours follow stellar temperature; pink knots are hydrogen glow around young massive stars. Real tails reach a few hundred thousand light years; only distance is compressed.
+- Readouts show merger time in millions of years and nucleus separation in thousands of light years, live with the timeline.
+
+#### MOTION IN MANY SYSTEMS
+- Stars stream along their orbits, fast near the nuclei and slow in the tails, so the tails extend over 40 seconds per pass.
+- The nuclei orbit every 25 seconds and drift inward across the timeline.
+- Starburst knots pulse every 3 to 9 seconds in travelling waves of compression.
+- Dust filaments shear and ripple over about 30 seconds.
+- Supernovae flash white-hot inside the knots, a few per second; foreground stars twinkle with individual phase offsets.
+
+#### LIVING DETAIL AND SCALE
+- Cluster life cycles show along the bridge: blue young beads near the nuclei, pale older groups farther out.
+- A few tidal dwarf galaxies, small bright clumps with their own orbits, break away near the tail tips.
+
+#### CONTROLS AND CAMERAS
+- Compact controls only: encounter progress, starburst intensity, dust density, deep-field depth and photo mode.
+- Camera presets: hero three-quarter merger, face-on top view, nucleus orbit, bridge fly-through, tail-tip chase and wide deep-field pullback.
+- Orbit, pan and zoom work immediately with soft inertia; reset returns to the exact opening view.
+- Dragging time backwards rewinds the tails perfectly; the timeline is reversible, not a one-way movie.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- All 220,000 stars render as instanced billboards with per-instance colour, size and brightness; orbital history sits in a texture driven by one time uniform.
+- LOD tiers: far merges inner arms into a shader disc, mid shows all stars, near adds cluster sprites and knot bloom. Dust uses merged shader sheets, not volume passes.
+- devicePixelRatio clamped to 2. The quality selector cuts deep-field count, dust filaments and bloom samples before it ever cuts disc stars or tidal shape.
+- Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: two galaxies ruining each other beautifully, and you can rewind the wreck.

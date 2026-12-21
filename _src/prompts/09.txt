@@ -1,0 +1,51 @@
+Create a maximum-ambition Three.js volcanic spectacle on Io, the moon of fire: a world of sulfur yellow, rust red and black basalt hanging in front of Jupiter, its limb crowned by umbrella plumes hundreds of kilometres tall, its surface cracked into lava lakes and glowing fractures. This must not be a generic volcano with smoke, a yellow ball with red dots, a lava shader on a sphere, or a dark scene of orange particles. It is the most volcanically violent body in the solar system, seen as a real place.
+
+The goal is countable: 900 instanced crust plates drifting across three lava lakes, four umbrella plumes carrying 50,000 grains each, and one 18 km mountain range that dwarfs everything human in frame. The signature system is the umbrella plume: a tight jet rising straight in vacuum, hitting its apex, and collapsing into a spreading ring while its shadow falls on the plains. The signature material is sulfur: matte yellow frost, rust-red deposits, glassy black lava crust and white-hot orange melt. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - A MOON ON FIRE ABOVE JUPITER
+- Open from low orbit over the limb: Io's horizon crosses the lower third, a patchwork of yellow, ochre and rust, a lava lake glowing in the foreground, dark fractures trailing toward night.
+- On the limb left of centre, a colossal umbrella plume rises against black space, white-yellow at the vent and thinning to a translucent veil at its top; a smaller plume stands farther right.
+- Jupiter fills the upper half with cream, rust and muted gold belts, turbulent eddies, and Io's soft round shadow crossing one band.
+- Sun from the right at a low angle throws long mountain shadows. A small sensor station with a dish and blinking beacon stands on the near ridge, tiny beside the lava. No menus or reveal.
+
+#### THE UMBRELLA PLUMES - MOLTEN ROCK IN VACUUM
+- Each plume launches 50,000 grains at roughly 1 km/s, rising 100 to 400 km and falling into a ring; colour shifts from white at the vent to pale yellow at the top.
+- The column is dense and narrow at first, then widens at the apex into a broad parasol, with a faint skirt of falling grains.
+- Plume shadows are real: each umbrella casts a soft round shadow that slides across the plains as the sun angle changes.
+- Four plumes at different sizes, one giant, one tall and thin, two small fountains, give the horizon rhythm instead of repetition; each vent sits in a shallow glowing pit.
+
+#### THE SULFUR LANDSCAPE - A PAINTED WORLD THAT IS REAL
+- Three lava lakes sit in dark basins: black crust broken into plates over orange melt, bright cracks at the edges, and a fountain at the hottest corner.
+- The 900 plates drift apart, tilt and founder into the melt at the lake rim, replaced by fresh crust from the centre.
+- Sulfur flows radiate from vents as long lobed aprons, colour shifting from bright yellow near the source to red-brown farther out.
+- Mountains are tall tilted blocks with sulfur frost on their cold tops; no impact craters exist, because Io's surface is too young.
+
+#### THE HONEST PHYSICS - WHAT IS REAL AND WHAT IS SCALED
+- Real values: gravity of 1.80 m/s squared, plume heights of 300 to 500 km, plume speeds of about 1 km/s. Io's surface turns over constantly, so no impact craters survive.
+- Ballistic arcs are computed from gravity and launch speed; time is compressed about tenfold so plumes pulse in seconds instead of hours.
+- Lava glows at about 1,400 to 1,600 kelvin, so cracks read white-orange while sulfur plains stay matte and cold. Distances are compressed; relative sizes never are.
+
+#### MOTION IN MANY SYSTEMS
+- Plumes pulse every 25 to 40 seconds, each on its own phase, so one is always at full height.
+- Lake plates drift, tilt and founder at about one plate every 2 seconds, while the fountain surges every 5 seconds.
+- Bright cracks pulse in an 85 second thermal tide, strongest near the limb.
+- Jupiter's belts drift at different rates, and Io's shadow crosses one band every 45 seconds.
+- The station antenna turns slowly, its beacon blinks every 2 seconds; night-side lava veins glow and dim in slow waves.
+
+#### LIVING DETAIL AND SCALE
+- The sensor station tells the scale story: a tripod, a dish, a probe and gold foil are all a person could carry, and the nearest plume is taller than Everest.
+- A six-wheeled crawler works the lake edge with an extending sampling arm, its lights flickering whenever the fountain surges.
+- Sulfur flakes settle on the foil shield and the crawler's back, then blow off in the next vent gust.
+
+#### CONTROLS AND CAMERAS
+- Compact controls only: volcanic activity, lava lake crust speed, magma glow, sensor beacon on and off, and photo mode.
+- Camera presets: limb hero, plume base, lava lake level, dark-side lava veins, crater overlook and Jupiter-framed wide.
+- Orbit, pan and zoom work immediately with soft inertia; reset returns to the exact opening view.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Plume grains are GPU particles on precomputed ballistic arcs; 200,000 grains cost one draw call. Lake plates are instanced with tilt updated in the vertex shader over one melt shader.
+- LOD tiers: far renders plumes as layered billboards, mid adds grains, near adds grain streaks and sulfur frost.
+- devicePixelRatio clamped to 2. The quality selector cuts grain counts, night-side glow layers and Jupiter eddy detail before it ever cuts plume shape, lava crust or sulfur material.
+- Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a moon that looks painted and behaves like a furnace.
