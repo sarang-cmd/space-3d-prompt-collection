@@ -1566,7 +1566,7 @@ If you use Three.js, add an import map before the module script mapping "three" 
 
 #### THE TRAILS AND THE FIELD - SIGNATURE MATERIAL
 - Trails are ribbons, not lines: tapered triangle strips with a hot white core, cooling gold edges and brightness fading with age over 5,000 segments.
-- A thin white ghost ribbon shows the figure-eight orbit, so the first deviation grows visibly beside the real path.
+- A thin white ghost ribbon shows the unperturbed figure-eight, so the first deviation grows visibly beside the real path.
 - Test particles are instanced points released in a disc of 3,000, pulled by the three bodies, leaving faint persistent trails that show where matter is ejected and where it is captured.
 - A restrained 1 AU grid and distance rings around the barycentre give scale; star material is a white-gold core, a soft corona and subtle bloom that never hides the ribbon geometry.
 
