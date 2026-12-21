@@ -1,0 +1,47 @@
+Create a maximum-ambition Three.js nebula nursery: a star-forming pillar complex 1,500 light years across, where three mountains of cold dust are being carved and lit by the newborn stars inside them. The first frame is a tall pillar on the right, its rim glowing gold and rose where starlight boils the dust away, its dark interior threaded with silhouettes, while a second and third pillar recede to the left and a young massive star burns off-frame top left. This must not be a smooth painted gas cloud, a flat sprite nebula, a static space photo, a particle fog, or a set of glowing blobs. It is a carved sculpture of dust and gas with a working stellar nursery inside.
+
+The goal is a billion tonnes of dust shaped by light made visible: 70,000 GPU dust motes, 14 Herbig-Haro protostellar jets, 60 protoplanetary discs, 200 evaporating globules and a shock front that visibly eats into the pillar edges. Use raymarched or layered shells for the pillars, GPU particles for dust and jets, instancing for discs and globules and LOD for the far wall. Protect the pillar edges and their glowing ionized rims above everything: the pillars are the signature system, and rim-lit dust is the signature material.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - THE GREAT PILLAR AT FIRST LIGHT
+- Open 40 degrees off the main pillar's flank, so it rises through the middle-right of the frame, its crown cut flat and its base lost in dark dust haze.
+- The left side holds the second and third pillars, smaller with distance, and the dark lane between them leads the eye toward a blister of bright ionized gas behind.
+- The top edge is anchored by the glare of the massive off-frame star, with rays touching the pillar crowns and a bright rim of evaporating gas along their sunward edges.
+- Fine gold, rose and pale green emission outlines the rims; interiors stay deep brown-black with dusty highlights on protruding ridges. No menu, title or reveal. The pillars are already there, the rims already glowing, the dust already drifting.
+
+#### THE CARVED PILLARS - THE SIGNATURE SYSTEM
+- Build each pillar from a density field shaped like a real molecular cloud core: a broad base, a narrower neck, a flattened crown and several small fingers and knobs on the sunward faces.
+- Light the pillars with one ionizing source: sunward surfaces glow in hydrogen-alpha red, oxygen green and faint sulfur gold, while shadowed faces stay cold dark dust.
+- Erode the rims live: an ionization front shader advances a few scene meters per second into the pillar, brightening the evaporating skin and leaving small dark globules standing on stalks.
+- Place 200 evaporating gaseous globules, each a dense dark knot with a glowing tail pointing away from the ionizing star, on the pillar faces.
+- The interior is not empty: use parallax layers of dust and the drifting motes so the pillars read as deep and backlit. A distant fourth pillar and a faint nebula wall close the scene at the left edge.
+
+#### RIM-LIT DUST - THE SIGNATURE MATERIAL
+- Dust is deep umber and charcoal in shadow, warm brown at half light, and gold to rose at the rim, with one hard bright line where ionized gas meets neutral dust.
+- The hero pillar is never smooth: ridges, folds, knobbly protrusions and dark lanes give it a carved surface at every distance.
+- Protoplanetary discs are crisp orange-red rings with dark gaps and a bright protostar, each disc tilted differently. Stars range from blue-white to orange, with soft diffraction spikes only in close views.
+
+#### MOTION IN MANY SYSTEMS
+- Ionization front: rims advance and brighten on a slow 30 second cycle, the gold boundary line swimming over ridges.
+- Dust motes: 70,000 GPU particles drift toward the ionizing star, curve around the crown and thin out, each on a 20 second path.
+- Herbig-Haro jets: 14 protostars fire jets in opposite directions, each pulsing every 3 to 5 seconds, knots travelling outward and fading.
+- Twin protostar story: a close pair near the hero pillar crown takes turns brightening and lighting each other's jet on a 7 second alternation.
+- Disc rotation: the 60 discs turn once every 10 to 20 seconds, faster in the inner rings.
+
+#### LIVING DETAIL AND SCALE
+- A protoplanetary disc near the hero pillar base shows a planet carving a gap, with a bright knot trailing the planet once every 6 seconds.
+- The twin protostars at the crown are the smallest story: one jet interrupts the other, the pair's glow pulses together, then separates again.
+- A filament of gas bridges two pillars near the base, sagging under gravity and dripping small knots that fall and fade.
+
+#### CONTROLS AND CAMERAS
+- Ionizing intensity: a slider from a calm nursery to a fierce front, changing rim brightness, erosion speed and jet brightness together.
+- Dust density: a slider that thickens or thins the interior haze without hiding the pillar silhouettes.
+- Time rate: from slow to 3x, with all rhythms kept in proportion.
+- Camera presets: hero pillar wide, rim close-up, neck dive, jet chase, disc orbit, wide nebula overview. Orbit, pan and zoom; reset returns to the exact opening framing of the hero pillar.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Pillars use three LOD tiers: a raymarched density volume near the camera, layered volumetric slices at mid range, and a merged shell with shader rims at distance.
+- Dust motes, jets and globule tails are GPU particles; protoplanetary discs are instanced with per-instance tilt and rotation.
+- devicePixelRatio clamped to 2. The quality selector cuts raymarch steps, motes and discs before it ever cuts the pillar silhouettes, the rim palette or the twin jet story.
+- Target a modern laptop at 55 FPS or better. Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a nursery where you can watch starlight carve a mountain, one glowing edge at a time.

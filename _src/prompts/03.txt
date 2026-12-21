@@ -1,0 +1,48 @@
+Create a maximum-ambition Three.js study of a solar prominence: a 400,000 kilometer arch of plasma held above the Sun's limb by magnetism, with a camera that drifts from a quiet coronal loop up to the chromosphere and watches the whole structure sway like a burning rope. The first frame is the full arch against black space: a glowing red-orange flux rope rooted in two sunspot footpoints, fine threads raining down its legs, and the boiling, moss-green surface of the Sun curving away beneath it. This must not be a static fire texture, a lava lamp blob, a simple torus with orange emission, a flat backdrop, or a particle fountain. It is plasma obeying a magnetic field.
+
+The goal is the visual impression of a billion threads of light: 90,000 GPU plasma particles streaming along a live magnetic field, 1,200 shader filaments twisted into the rope, and a photosphere of 30,000 granulation cells. Use GPU particles for the threads, merged ribbon geometry for the flux rope with a shader-driven twist, one full-disk shader for the solar surface and nested LOD for the corona. Protect the flux rope and its magnetic thread motion above everything: the rope is the signature system, and emission-line plasma is the signature material.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - THE ARCH AT THE EDGE OF THE SUN
+- Open three-quarters along the solar limb, the prominence arching from the lower left sunspot across the middle of the frame to the lower right footpoint, with black space behind it.
+- The Sun's surface fills the bottom third: granulation cells the size of Texas, bright magnetic moss around both footpoints, and spicules lining the limb like glowing grass.
+- The rope is thickest at its crown, where twisted threads separate into braided strands, and thinnest at the two footpoints where it plunges into the surface.
+- The light comes from the Sun itself: the near limb is bright white-gold, the arch is backlit along its lower edge and glows from within, and faint coronal fans radiate outward in soft teal. No menu, title or reveal. The arch is already swaying.
+
+#### THE FLUX ROPE - THE SIGNATURE SYSTEM
+- The arch is a real magnetic loop: two footpoints fixed in the photosphere, a spine that sags under the rope's weight, and a twist that makes strands spiral around the spine from end to end.
+- 1,200 shader filaments run along the spine, each with its own twist, brightness and thickness, so the rope has visible internal braiding instead of one smooth tube.
+- Around the spine, threads stream from one footpoint up the loop, slow near the crown, cool, and fall back down the legs as coronal rain.
+- A cooler rain phase draws dark red droplets and short streaks that break from the crown and accelerate along curved field lines.
+- Footpoints pulse with bright ribbons when new flux wells up, and a small arcade of five tight nested loops flickers above the right sunspot every 15 seconds, never dominating the main arch.
+
+#### EMISSION-LINE PLASMA - THE SIGNATURE MATERIAL
+- Color is line emission, not fire: hydrogen-alpha red-orange for cool threads, yellow-white for the hottest footpoints, green for hot coronal moss, with a real note in the view toggle.
+- Plasma is translucent and additive in thin outer threads, dense and nearly opaque in the core of the rope.
+- The solar surface has three layers: dark intergranular lanes, bright granule centres, and small bright points where magnetic field pokes through. Sunspots show umbra, penumbra and a radiating filament pattern.
+- The corona is not empty black: faint radial streamers, a soft extended glow and a few distant prominences on the far limb.
+
+#### MOTION IN MANY SYSTEMS
+- Thread flow: plasma runs up one leg and down the other on a 25 second loop, slower near the crown and quick at the footpoints.
+- Rope sway: the whole arch oscillates like a plucked string after each footpoint brightening, period about 9 seconds, amplitude decaying.
+- Twist: braided strands rotate around the spine once every 40 seconds, tightening slightly before relaxing.
+- Coronal rain: droplets form at the crown every 2 seconds, fall, stretch, evaporate and leave a fading streak.
+- Granulation: cells appear, brighten, split and fade on a 6 second cycle. Spicules shoot up and fall back every 1.5 seconds in a travelling wave along the limb.
+
+#### LIVING DETAIL AND SCALE
+- An Earth-size blue dot sits beside the right footpoint with a soft label-free marker, so the viewer sees the arch could wrap Earth 30 times.
+- A sun-watching spacecraft drifts at the left edge, its panels catching the glare, its shadow long.
+- The left footpoint has a small story: a bright jet erupts every ten seconds, blows local moss outward, then settles.
+
+#### CONTROLS AND CAMERAS
+- Time rate: from calm half speed to a brisk 4x, with sway and rain kept in proportion.
+- Magnetic twist: a slider that tightens the braid until the rope kinks slightly and the arcade brightens, without breaking the arch.
+- View: visible hydrogen-alpha, a three-line emission view, or simple glowing field lines.
+- Camera presets: limb vista, inside the crown, footpoint close-up, rain chase, full-disk context, Earth-size comparison. Orbit, pan and zoom; reset returns to the exact opening arch.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- The photosphere is one shader on a sphere; granulation, sunspots and moss are computed in the fragment shader with no vertex work.
+- Filaments are merged into a few ribbon meshes; the 90,000 threads are GPU particles that die and respawn without CPU loops.
+- devicePixelRatio clamped to 2. The quality selector cuts thread count, filament count and streamer layers before it ever cuts rope braiding, coronal rain or emission colors.
+- Target a modern laptop at 55 FPS or better. Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a rope of fire a hundred Earths long, quiet and alive above the noise of the Sun.
