@@ -2064,3 +2064,26 @@ The full notes, scene type by scene type, are in [ANALYSIS.md](ANALYSIS.md).
 - README.md: the full collection in order, the "Why these prompts work" analysis, the revision pass and the honest limits.
 - prompts.json: the same 30 prompts as data, in the same order, shaped as { "title": "...", "prompts": [ { "title": "...", "prompt": "..." } ] }.
 - ANALYSIS.md: longer notes and honest limits, scene type by scene type.
+
+## Dashboard
+
+A static web dashboard sits beside the collection files. It shows all 30 prompts in full, in order, with search, category and tag filters, sorting, expand and collapse, one-click copy and read-aloud. The view state (search, category, tag, sort and the open prompt) lives in the URL, so any view can be shared. The dashboard never changes README.md, ANALYSIS.md or prompts.json.
+
+The dashboard is built with Vite, React, Radix UI and Motion. Source files live in src/ and scripts/, and the built static site is in docs/.
+
+- Run locally: `npm install`, then `npm run dev`. Open http://localhost:3001.
+- Rebuild the prompt data and the static site: `npm run build`. The data step reads README.md and prompts.json and writes src/data/collection.json; prompts.json is never modified.
+- Preview the built site: `npm run preview`.
+
+### Publish with GitHub Pages
+
+The built site is in docs/ and uses relative asset paths. In the GitHub repository, open Settings, then Pages. Set Source to "Deploy from a branch", Branch to "main", folder to "/docs", and save. The dashboard then opens at https://sarang-cmd.github.io/space-3d-prompt-collection/.
+
+### Groq key and models
+
+The prompt studio and the Listen button call the Groq Cloud API directly from the browser. Add a Groq key with the "Add Groq key" button. The key is saved in the browser's local storage only, is sent only to api.groq.com, and is never committed. Create a free key at https://console.groq.com/keys.
+
+- Prompt writing: openai/gpt-oss-120b (default) or openai/gpt-oss-20b. The system prompt is built from the rules in README.md and ANALYSIS.md.
+- Read aloud: canopylabs/orpheus-v1-english, one of six voices, in clips of up to 200 characters per request (the model limit).
+
+Free plan rate limits change over time. Errors from a missing key, a rejected key or a rate limit are shown on the page.
