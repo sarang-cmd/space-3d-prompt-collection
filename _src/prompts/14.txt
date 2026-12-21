@@ -1,0 +1,53 @@
+Create a maximum-ambition Three.js exterior portrait of an alien spacecraft docked nose to nose with the Hail Mary beside a glowing orange star: a rough ship shaped like a chain of beads that vents cold ammonia vapor into space, held to the human ship by one short flexible tunnel. This must not be a sleek saucer, a generic sci-fi cruiser, a fleet battle or a still shot of two models. It is two very different ships meeting, one of them visibly breathing.
+
+The goal is the visible impression of about 30,000 surface plates, seams, rivets and vents across the alien hull, with about 90,000 vapor particles and ice crystals streaming from its vents and catching starlight. Achieve this with instanced hull modules, shader-driven vapor sheets and GPU particles for the plumes, plus merged geometry for the human ship and LOD rings for both hulls. The signature system is the ammonia venting; the signature material is the alien ship's pitted, hand-forged-looking alloy with xenonite windows. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - TWO SHIPS AND ONE THREAD
+- Open on a three-quarter wide shot with the alien ship filling the left two thirds and the human ship small and pale on the right: the alien ship is a chain of seven bulbous tanks and collar rings, and the tunnel is a short ribbed tube connecting its nose to the human airlock.
+- Behind them, the orange star Tau Ceti sits low and out of focus, rimming every seam with warm light while a cold blue key light from off frame picks out the vapor.
+- The frame is full: venting plumes drifting up from the alien hull, a thin glitter of ice crystals, the human ship's solar panels and the dark curve of a distant planet at the lower edge.
+- No menu, title screen, loading bar or reveal. A vent is already open and the ships are already drifting slightly on frame one.
+
+#### THE VENTING - A SHIP THAT BREATHES
+- Ammonia vapor leaves through 18 vents and seams in pulses, not a constant spray: each plume blooms for about two seconds, slows, curls and fades over ten.
+- Vapor is cold and heavy: it hugs the hull at first, slides along the curve of each tank, then rises into a thin lit sheet before dispersing into vacuum.
+- Ice crystals form inside the plumes, twinkle briefly and drift away as a fine glitter around the ship.
+- Some vents leak in a slow steady thread and others burst; their timing is phase-shifted so the ship appears to breathe unevenly along its length.
+- At the dock, a faint cold haze bleeds from the tunnel seam and is carried away by slow station-keeping thrusters.
+
+#### THE ALIEN HULL - PITTED ALLOY AND XENONITE WINDOWS
+- The hull is built from rough tank modules: pitted, uneven, hammered-looking metal in dull bronze and grey, with weld beads, patch plates, dents and bolt rings that show it was made by hand in a hurry.
+- Windows are xenonite: small thick clear ports with deep green-black bodies, faint internal fractures glowing at the edges and warm amber light inside.
+- The collar rings between tanks bristle with pipe stubs, handrails, antenna stubs and little external tanks strapped on with metal bands.
+- The human ship is the opposite: clean white cylinders, gold foil, blue solar arrays, a small centrifuge band and tidy antenna masts.
+- Light behaves differently on each: the alien metal gathers warm highlights and deep shadows, while the human hull reflects the star cleanly.
+
+#### MOTION IN MANY SYSTEMS
+- Vent pulses fire on staggered two-second blooms along the hull, with a full breathing round about fourteen seconds.
+- The alien ship rolls slowly, one turn in about ninety seconds, so the vents pass through light and shadow.
+- The tunnel flexes and sags slightly as the two ships drift against station-keeping thrusters that puff every six seconds.
+- Ice crystals drift and tumble as about 1,000 individual particles in one draw call, with the finest glitter as a shader layer.
+- The orange star's corona shimmers behind the hull on a slow five-second ripple.
+- One amber window light blinks in a slow irregular pattern, once every few seconds.
+
+#### LIVING DETAIL AND SCALE
+- A tiny figure stands at one xenonite window near the tunnel, its silhouette visible for a moment against the amber light.
+- Scale is carried by the tunnel rib spacing and the human airlock hatch, both about human height.
+- A small docking beacon on the alien nose blinks red on the human side and amber on the alien side.
+
+#### CONTROLS AND CAMERAS
+- Vent rhythm: from slow breathing to a heavy purge, changing plume timing, size and ice count together.
+- Tunnel flex: adds or removes relative drift between the ships.
+- Roll speed: from locked to a slow one-turn-per-ninety-seconds roll.
+- Camera presets: dock hero, alien hull sweep, vent macro, human ship side, tunnel close-up, wide with star.
+- Orbit, pan and zoom are active; reset returns to the exact opening view.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Hull modules are instanced with per-instance plate variation; weld, dent and patch detail lives in the signature material shader.
+- Vapor plumes are GPU particles plus a soft shader sheet that dissolves into particles at close range.
+- Two LOD tiers per hull swap detail by distance; ice glitter is a single shader layer.
+- Quality selector cuts ice count, plume particle density and far hull detail before ever cutting vent timing, the hull material or the xenonite windows.
+- devicePixelRatio clamped to 2. Target a modern laptop.
+Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a strange ship breathing quietly beside ours in the dark.

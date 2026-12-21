@@ -1,0 +1,52 @@
+Create a maximum-ambition Three.js scene of first contact inside a docking tunnel between two ships: a human astronaut and a spider-like alien engineer meet across a small table, building a model of a ship out of translucent xenonite while two atmospheres press against each other a metre apart. This must not be a monster confrontation, a glowing telepathy light show, a generic alien cave or a metal table with a toy on it. It is a quiet, tense, careful meeting between two engineers who cannot breathe each other's air.
+
+The goal is the visible impression of a bridge built from small parts: about 300 individually fitted xenonite bars, spheres and struts that slide, lock and rearrange on the table into a working model of a spacecraft, with about 120,000 motes of gas and frost caught in the light at the boundary layer. Achieve this with instanced model parts, a refractive glassy signature material, GPU particles for the gas interface and shader-driven edge stress lines. The signature system is the xenonite model; the signature material is xenonite itself. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - TWO WORLDS AT ONE TABLE
+- Open just above table height, looking across the model from the astronaut's side: on the left the oxygen-side wall is cool white with cable bundles and a faint blue haze; on the right the alien side is amber with dense ammonia haze, condensation on ribs and frost on cold metal.
+- At the center, the xenonite model stands half built on a slate table: a spine of clear bars, a chain of spheres, and one sphere held up by six thin limb tips.
+- The light is low and practical: a magnetic lamp on the table, an amber glow from the alien side and a white strip behind the camera, all refracted by the model into caustics on the slate.
+- No menu, title screen, loading bar or reveal. Both hands and limbs are already working on frame one.
+
+#### THE XENONITE MODEL - A SHIP YOU CAN TOUCH
+- The model is a real assembly about 1.2 metres long, built from a few hundred parts: rods, rings, spheres, flat plates and curved shells that click into sockets.
+- Every few seconds the alien engineer picks a new part with a limb tip, carries it over, rotates it and seats it with a soft chime, so the structure grows toward a complete spacecraft.
+- The build is legible from the first look: a spine, a chain of bulbous tanks, a ring, a model of the tunnel and a tiny human ship.
+- The astronaut answers by sliding a slate forward with chalk marks: numbers, a circle, an arrow. The alien taps back, and the model's parts tremble with each tap.
+- The model never stops being touched: a part is always being adjusted, tested or turned by a limb.
+
+#### THE XENONITE MATERIAL - CLEAR AND STRONG
+- Xenonite is glass-clear but not glass: a hard cold luster, sharp edges, internal stress lines that glow faintly cyan near joints, and seams that look grown rather than cut.
+- Light through the model splits into caustics and faint rainbow fringes on the slate, with refraction and depth sorting so stacked parts stay legible.
+- The alien side shows its world: amber fog, droplets running down cold ribs, patches of frost and tiny heater coils glowing orange.
+- The human side is worn but clean: white panels, blue tape labels, a fire extinguisher bracket and a hand-drawn diagram.
+
+#### MOTION IN MANY SYSTEMS
+- The model build: one new part seated every three to five seconds, with a soft rebound.
+- Taps: bursts of three to seven quick taps that travel through the table and make the xenonite parts ring.
+- The gas boundary: 120,000 motes drifting and curling where the two atmospheres meet, on a six-second cycle.
+- Condensation: droplets form and run down the alien-side ribs every few seconds, and frost fans creep along cold edges.
+- The alien engineer: jointed limbs with their own timing, one carrying parts, one tapping, one resting.
+- The human: steady breathing, a hand adjusting the lamp, a pen turning in the other hand.
+
+#### LIVING DETAIL AND SCALE
+- The alien engineer is about the size of a large dog, with a carapace of grey-brown shell plates, jointed limbs and a cluster of small dark eyes that catch the xenonite light.
+- The astronaut wears a simple soft suit with a clear helmet; breath fogs the visor every few seconds.
+- A xenonite sphere the human was given to hold rests beside the slate with a fingerprint smear on it, and a dried moss tin on the far side shows two homes in one tunnel.
+
+#### CONTROLS AND CAMERAS
+- Gas boundary slider: moves the interface between the two atmospheres toward one side or the other.
+- Tap rhythm: sets the pace and pattern of taps from the alien limb.
+- Table lamp: dims or warms the lamp to study the xenonite caustics.
+- Camera presets: table hero, astronaut shoulder, alien side, xenonite macro, tunnel wide, top-down model.
+- Orbit, pan and zoom are active; reset returns to the exact opening view.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Model parts are one instanced set with per-part transforms; each new part animates from the limb tip to its socket.
+- Refraction on xenonite uses a screen-space pass limited to the model and near translucent parts, not the whole scene.
+- Gas motes are GPU particles in one draw call; condensation is a shader streak layer on the ribs.
+- Quality selector cuts gas motes, moisture streaks and refraction samples before ever cutting the model or the xenonite material.
+- devicePixelRatio clamped to 2. Target a modern laptop.
+Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: two strangers building a bridge one clear bar at a time.
