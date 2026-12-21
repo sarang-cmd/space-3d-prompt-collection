@@ -1,0 +1,52 @@
+Create a maximum-ambition Three.js stellar furnace: a massive star cut open like an architectural section to show the onion of burning shells inside it, from the hydrogen envelope down to a blinding iron core, with every shell alive, fusing and shrinking as the star runs out of time. This must not be a labelled diagram of coloured rings, a static cutaway model, a lava ball with stripes, or a particle toy that ignores the physics. It is a star living out its whole life on a visible timeline, honest about what burns where and why it must stop.
+
+The goal is countable and legible: 8 burning shells in exact order, 40,000 GPU particles flashing as fusion events inside the shells, 600 convective cells rolling in the envelope, and live readouts for central temperature, shell burning temperature, Gamow peak energy, binding energy per nucleon at the burning product, and time remaining in the stage. Use a shader-driven cutaway with per-shell volumes, instancing for convection cells, GPU particles for nuclei and LOD on the cut face. The signature system is the living onion cutaway; the signature material is self-luminous plasma coloured by real temperature. Protect both above all.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - THE STAR WITH ITS HEART EXPOSED
+- Open on a three-quarter view of a 15 solar mass red supergiant with one quarter sliced away: a deep orange hydrogen envelope, then nested bands of helium, carbon, oxygen, neon, magnesium and silicon shrinking to a pinprick violet-white iron core.
+- The cut faces are crisp and glowing like a section drawing lit from within, with convection cells rolling in the envelope and a fine stellar wind leaving the limb.
+- A hydrogen-burning ring at the base of the envelope flashes with fusion sparks while the silicon shell pulses far faster deep inside.
+- Clean dark space, a faint distance scale and a small readout panel. No menu, title screen, loading screen or reveal; the star is already burning.
+
+#### THE ONION CUTAWAY - SIGNATURE SYSTEM
+- Core of iron (56Fe and 56Ni), surrounded outward by silicon, magnesium, neon, oxygen, carbon, helium and hydrogen shells. Each shell has its own thickness, temperature and burn product, driven by one star-mass parameter.
+- A clipping shader removes a quarter wedge; the camera turns the cut face to the viewer and the cut control opens it from a narrow slot to a half star.
+- Stages run in order: hydrogen to helium, helium to carbon and oxygen, carbon, neon, oxygen, silicon, then the alpha ladder up to 56Ni, which decays to 56Fe with a 6.1 day half-life. Each stage lights the next shell inward.
+- When the iron core reaches about 1.4 solar masses and silicon burning ends, the readout shows "photodisintegration, electron capture, collapse"; the core dims and falls inward in under a second of star time, ending on a bright bounce flash.
+
+#### THE PLASMA - SIGNATURE MATERIAL
+- Plasma is self-luminous and translucent: blackbody colour runs from deep orange at 3,000 K in the envelope through gold at 10^7 K to blue-white at 3 * 10^9 K in the silicon shell, with emissive convection on the cut face.
+- Convection cells: 600 instanced rising and sinking loops of brighter plasma in the envelope and outer shells.
+- Fusion sparks: 40,000 GPU particles confined to their own shell, colliding in pairs, flashing and handing off to the next product, so every shell is busy at its own rate.
+- The limb carries a thin granulated photosphere and a faint corona; the readout uses matching colours and small charts, never a wall of text.
+
+#### THE HONEST PHYSICS - WHAT IS REAL AND WHAT IS SCALED
+- Fusion rate carries the Gamow factor exp(-3 (E_G / (4 k T))^(1/3)), with E_G = 2 m_r c^2 (pi alpha Z1 Z2)^2, about 493 keV for proton-proton fusion, rising steeply with the charges Z1 and Z2 of heavier nuclei.
+- Burning temperatures are real to order of magnitude: hydrogen about 1.5 * 10^7 K, helium about 10^8 K, carbon about 6 * 10^8 K, neon and oxygen about 1.2 to 2 * 10^9 K, silicon about 3 * 10^9 K.
+- Burning times for 15 to 25 solar masses: hydrogen roughly 10 million years, helium about 1 million years, carbon about 1,000 years, neon and oxygen months to a year, silicon days, core collapse under one second.
+- Binding energy per nucleon peaks at 62Ni (8.795 MeV) with 56Fe close behind (8.790 MeV); the readout plots the curve and marks the burning product. Past the iron peak fusion costs energy, and that is what ends the star's life.
+- The alpha ladder is 28Si, 32S, 36Ar, 40Ca, 44Ti, 48Cr, 52Fe, 56Ni, then 56Fe. Only real burning products of massive stars appear; nothing heavier than the iron peak is shown as a fusion product.
+- Shell thicknesses and boundary radii are schematic: a real red supergiant envelope spans hundreds of solar radii while the iron core is about the size of Earth. Say so in the readout, and keep temperature and brightness relationships correct.
+
+#### MOTION IN MANY SYSTEMS
+- Convection cells rise and sink in 4 to 9 second loops, faster in the outer envelope than deep inside.
+- Fusion sparks flicker at shell rates, lazy in hydrogen, frantic in silicon, and stop in iron.
+- The timeline moves shell boundaries continuously, so inner shells grow and outer ones shrink with age.
+- Stellar wind arcs off the limb on 6 second cycles while limb granulation boils every 3 seconds.
+
+#### LIVING DETAIL AND SCALE
+- A dot labelled "Earth" sits beside the iron core at true relative size, with a bar showing radius in solar radii.
+- The binding energy curve marks the current product with a moving dot, and the stage shows a countdown of time remaining that visibly accelerates.
+
+#### CONTROLS AND CAMERAS
+- Five strict controls: star mass (15 to 25 solar masses), timeline scrub from main sequence to collapse, cut mode (quarter wedge, half, full sphere with ghost shells), element view, and time speed.
+- Camera presets: full cutaway hero, iron core macro, silicon shell close-up, carbon and oxygen shells, envelope convection, collapse view from inside the core. Orbit, pan and zoom are live; reset returns to the opening frame at the start of the main sequence.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Shell geometry rebuilds only when timeline or mass changes; fusion particles live in one recycled instanced buffer; convection cells and wind use instanced LOD.
+- The quality selector reduces spark count, convection cells and wind particles before it ever reduces shell accuracy, temperature mapping or the iron core.
+- Target 55 FPS on a modern laptop, devicePixelRatio clamped to 2, no console errors.
+
+Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a star's whole life in one cut face, and the iron at its heart explains the light it leaves behind.

@@ -1,0 +1,57 @@
+Create a maximum-ambition Three.js visualization of a laser-pushed lightsail probe leaving Earth: a wafer of glass and carbon a thousand square metres wide, riding a blinding column of coherent light out of orbit toward the stars. This must not be a rocket with a shiny dish, a generic flying saucer, a sail that hangs slack like bedsheet cloth, or a laser pointer aimed at a dot. It is the real proposal behind Starshot-style flight: photon pressure from a 100-gigawatt phased array pushing a sail 100 nanometres thick.
+
+The goal is the visible impression of a sail light enough to be moved by light: about 160,000 instanced cells forming a diffraction grating across a 1,000 square metre membrane, 1,000 emitter tiles in the array behind it, and 60,000 dust motes and stray photons glittering in the beam. Achieve this with instanced sail panels, a shader-driven interference pattern, GPU particles and a distance-scaled LOD for the array. The signature system is the rippling, diffraction-coloured sail under photon pressure; the signature material is the glassy carbon membrane with coloured fringes crawling across it. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - A SAIL ON A PILLAR OF LIGHT
+- Open just off the sunward side of the sail, looking slightly forward along the beam: the sail fills the middle of the frame like a vast square flower, its four corners curling back under the light, and the tiny probe capsule hangs at its center on a short boom.
+- The laser beam enters from the lower left as a faint blue-white column made visible only by dust, its bright footprint burning a soft square on the membrane.
+- Earth curves across the upper left behind the sail, blue limb, white weather and a thin airglow line, the Moon a small grey disc beyond it, and the laser array a bright chain of emitter tiles low in the lower left.
+- The rest of the frame is sharp stars, the sail's far edge catching a thin rim of reflected light.
+- No menu, title screen, loading bar or reveal. The sail is already rippling and leaving on frame one.
+
+#### THE SAIL - A MEMBRANE THAT RIDES ON LIGHT
+- The sail is a 1,000 square metre square, 100 nanometres thick, built as a carbon lattice stiffened by a thin rim; it is divided into 8,000 instanced panels in 160,000 visible cells, each with its own slight curvature.
+- Photon pressure makes the membrane ripple: a fine flutter at 0.5 to 2 Hz, a slow corner wave every four seconds, and a whole-sail breathing wobble as the beam spot wanders.
+- The sail acts as a diffraction grating, so laser light breaks into bands of red, gold, green and violet that crawl outward from the beam footprint as the array rephases.
+- The payload sits on a thin central boom: a capsule the size of a postage stamp with a camera, a laser communication mirror and two tiny status lights.
+- Seen from far away, the sail collapses into a brilliant star with a fine four-point diffraction cross, like a telescope glint, while the beam fades into darkness.
+
+#### THE GLASSY CARBON MATERIAL - A THIN FILM FULL OF COLOUR
+- The membrane is translucent blue-black carbon: dark and silvery at the center, clear at the edges, so starlight passes through with a faint shift of colour.
+- Thin-film interference gives the surface its palette: orange and cyan sheets slide across the panels as the viewing angle changes.
+- The laser array is a kilometre-scale truss of solar panels carrying 1,000 hexagonal emitter tiles, each with cooling fins and a small cyan status light.
+- Earth is rendered honestly: ocean blue, cloud decks, brown continents, a soft terminator and a thin blue airglow edge, with no painted glow.
+- Stars stay hard points, and the only flare is the soft bloom where the beam strikes the sail.
+
+#### MOTION IN MANY SYSTEMS
+- Sail flutter runs at 0.5 to 2 Hz, with a slow corner wave every four seconds and a gentle roll of the whole sail every nine seconds.
+- Array phasing travels across the tiles as a rolling wave every 2.5 seconds, so the coloured fringes on the sail slide outward at about one fringe per second.
+- Dust in the beam sparkles and streaks past the membrane every 0.3 seconds, each mote flaring as it crosses the light.
+- The capsule spins about 20 revolutions per minute for stability, and its two status lights blink once per second.
+- Earth turns slowly beneath the sail, its terminator creeping across the Pacific over about 90 seconds.
+- The laser array drifts in its own slow orbit, tiles adjusting by a fraction of a degree every two seconds to hold the spot on the sail.
+
+#### LIVING DETAIL AND SCALE
+- Earth and Moon share the frame as scale anchors: the sail is about as wide as a football pitch, and the entire probe could rest on a thumbnail.
+- Tiny pings flash along the sail rim where dust grains strike it every few seconds, each a small bright point with a brief echo ripple.
+- A crewed maintenance craft, the size of a leaf at this distance, hangs near the array with a warm cabin light and a blinking docking strobe.
+- The probe's camera lens catches one clean glint as the capsule turns, a last eye looking back toward home.
+- A faint grid of calibration marks is etched near the sail corners, visible only in the close-up preset.
+
+#### CONTROLS AND CAMERAS
+- Laser power from 0 to 100 gigawatts: the beam brightens, the ripple deepens, and a readout shows acceleration rising with power.
+- Array phasing: widens or tightens the beam spot, shifting the colour fringes and the spot shape on the sail.
+- Sail spin from 0 to 30 revolutions per minute, changing the stability wobble and the capsule's turn.
+- Camera presets: beam-side hero, sail close-up, array looking up, Earth and sail wide, capsule macro, far-field glint.
+- Orbit, pan and zoom are active; reset returns to the exact opening view.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Sail panels are instanced with per-panel curvature and colour; beyond 200 metres the panels merge into one displaced shader plane with the same ripple and fringes.
+- Beam dust is one GPU particle draw call, and the array collapses from instanced tiles to a glow sprite with a few bright points at distance.
+- Earth and Moon use LOD spheres with procedural cloud and terrain shaders, simplifying cloud detail at range.
+- Quality selector cuts panel count, dust motes, array tile detail and cloud octaves before ever cutting the ripple, the diffraction fringes or the sail material.
+- devicePixelRatio clamped to 2. Target a modern laptop.
+
+Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a piece of glass lighter than a paperclip, leaving home on a column of light.
