@@ -1,0 +1,53 @@
+Create a maximum-ambition Three.js visualization of an alien ocean world, Adrian, where a bloom of single-celled Taumoeba spreads across dark Astrophage slicks and eats them: a violet-green tide of life advancing over black water under an amber sky. This must not be an Earth ocean with green paint, a flat glowing texture, a microbiology slide show or a monster scene. It is a speculative world ecology shown from orbit down to microscope, built from imagined biology rather than measured data.
+
+The goal is the visible impression of a living front: about 60,000 floating mats and bubbles across a 40-kilometre bay, a bloom edge 200 kilometres long that advances in curling lobes, and, in macro view, a cellular lattice of about 9,000 translucent cells feeding on a black film. Achieve this with instanced floating colonies, shader-driven bloom fronts and GPU bubbles, plus a separate macro layer for the lattice. The signature system is the advancing bloom front; the signature material is the translucent violet-green Taumoeba mat. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - THE TIDE COMES IN VIOLET
+- Open about 300 metres above the bay at a low angle: a dark, oily Astrophage slick covers the left half of the water, a broad bloom of violet-green mats covers the right, and the curved front between them winds from the foreground toward distant sea cliffs.
+- An amber sky with layered haze hangs above, and a small orange sun sits behind thin cloud on the horizon, laying a warm path across the water.
+- The edges are full: sea cliffs with thin waterfalls, drifting ice floes along the shore, a small sample capsule hanging on a cable in the lower right and a few cloud shadows crossing the bloom.
+- No menu, title screen, loading bar or reveal. The front is already moving and bubbling on frame one.
+
+#### THE BLOOM FRONT - A LIVING WAVE
+- The front advances as curling lobes, about one metre per second in the scene, with tendrils and eddies that curl around bubbles and slick fragments.
+- Where bloom meets slick, the black film thins, breaks into fragments and disappears under a froth of bubbles; a soft violet glow brightens at the contact line.
+- Mats vary: thin translucent sheets, thick wrinkled rafts, long ropes and rings; they drift on the swell and fold over themselves.
+- About 60,000 instanced mats and 20,000 bubble events are spread across the bay, densest at the front and thinning toward the open sea.
+
+#### THE TAUMOEBA MATERIAL - VIOLET-GREEN TRANSLUCENT MAT
+- The mat is a translucent membrane: deep violet where thick, sea-green where thin, with iridescent edges, fine veins and trapped gas beads.
+- The slick is the opposite: an almost black, glossy oil film with slow rainbow sheen, sticky ropes and matte patches where it is old.
+- Water is a real moving surface: swell, chop, whitecaps across the front and a warm scatter of sky color, with depth showing the dark film below.
+- The sky is layered in amber, ochre and pale violet haze, with a soft sun disc, high cloud and faint stars near the zenith.
+- Sea cliffs are dark basalt with pale mineral bands and small ice or salt shelves at the waterline.
+
+#### MOTION IN MANY SYSTEMS
+- The bloom front advances with a visible lobe cycle of about six seconds, while the whole bay is overtaken over roughly two minutes.
+- Mats drift, rotate and fold on a slow three-second swell.
+- Bubbles rise at the contact line in bursts of half a second, and a fine mist lifts from the froth.
+- Clouds drift across the bay over about forty seconds, leaving moving shadows on the water.
+- The sample capsule sways on its cable over four seconds and its small light blinks.
+
+#### LIVING DETAIL AND SCALE
+- The sample capsule is the human anchor: a small titanium cylinder with a glowing sample window, lowered into the bloom on a thin cable.
+- Macro view reveals the cellular lattice: about 9,000 translucent cells packed like foam, each with a dark core and a glowing rim where it touches a black speck.
+- In macro, one Astrophage cell is surrounded by three Taumoeba cells, and the black speck dims as it is consumed.
+- A drifting raft carries a sensor buoy with a blinking amber light; a distant glider crosses the sky at the end of the shot.
+
+#### CONTROLS AND CAMERAS
+- Bloom progress: scrubs from the first violet patches to a bay almost cleared of black slick.
+- Macro zoom: moves from orbital view down to the cellular lattice, then a single feeding contact.
+- Oxygen level: more oxygen makes the bloom pale, withdraw and die back, and dark slick spreads again.
+- Time of day: amber noon, long dusk, and deep violet night with bioluminescent mats glowing.
+- Camera presets: front hero, orbital overview, slick macro, capsule close-up, cliff panorama, cellular macro.
+- Orbit, pan and zoom are active; reset returns to the exact opening view.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Mats are instanced with per-instance shape and color variation; the front itself is driven by a shader mask, so it costs the same at any size.
+- Bubbles and mist are GPU particles in one draw call; the macro lattice is a separate instanced layer shown only when zoomed in.
+- Water uses a multi-scale wave shader with LOD lowering far wave detail.
+- Quality selector cuts mat count, bubbles, cloud detail and wave octaves before ever cutting the bloom front, the Taumoeba material or the macro transition.
+- devicePixelRatio clamped to 2. Target a modern laptop.
+Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: a quiet ocean where something small is eating the dark, one cell at a time.

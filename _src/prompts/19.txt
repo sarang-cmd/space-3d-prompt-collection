@@ -1,0 +1,52 @@
+Create a maximum-ambition Three.js cosmic collision of two neutron stars: two city-sized spheres of nuclear matter spiralling together at a third of the speed of light, tearing off spiral arms of glowing ejecta, then flashing into a fireball whose expanding shell burns blue inside and deep red outside while a narrow jet punches out of it. This must not be two glowing balls bumping together, a generic supernova, an orange explosion sprite, a flat shockwave ring, or a dull grey debris cloud. It is a kilonova: the event that made most of the gold in the viewer's hand.
+
+The goal is countable: two stellar cores of about 24 km across, 120,000 instanced ejecta knots, 2 billion implied particles in the shader shells, and a jet of 30,000 streaks. The signature system is the inspiral: two spheres orbiting ever faster, stretching into teardrops, shedding spiral arms, then merging, all on a timeline the viewer can scrub. The signature material is r-process fire: a translucent shell whose colour is a composition map, blue-violet where light nuclei form and crimson where heavy lanthanide-rich matter glows, laced with filaments and glints of newly forged gold. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - TWO STARS FALLING TOGETHER
+- Open on the inspiral about 1.5 seconds before merger, in deep space: two blinding white-blue spheres, each the size of a small city, circling a common centre while their surfaces stretch into bulging teardrops.
+- Long tidal arms spiral out from the inner edges and trail behind the orbit, the leading arm violet-blue, the trailing arm red-orange, each as wide as the stars themselves.
+- The background star field is warped into faint concentric arcs around the pair, and the edge of a far spiral galaxy hangs in the upper left.
+- Light comes from the two stars themselves, hard and blue-white, throwing long shadows through the ejecta arms. No menus, no title, no loading screen, no reveal.
+
+#### THE INSPIRAL - SPACETIME LIKE A STRUCK BELL
+- The cores follow a real shrinking orbit: starting about 400 km apart with a period near 2 milliseconds, they reach contact in about 1.5 seconds of physical time, shown in slow motion.
+- Each core is a magnetised fluid sphere: white-hot polar caps, darker magnetic scars, a tide raised by its partner, and a bright neck of matter bridging across at contact.
+- Gravitational waves are shown honestly as a faint rippling distortion of the star field and background galaxy, never as sound or a light show.
+- Just before contact the inner edges shear off two long spiral arms, each built from about 60,000 instanced knots that follow the orbital flow and stretch as the orbit tightens.
+
+#### THE KILONOVA SHELL - A PERIODIC TABLE IN FIRE
+- At contact the pair flashes for a heartbeat, then collapses into one wobbling highly magnetised remnant, a lumpy bright core inside a hot torus.
+- The shell expands as nested translucent layers: an inner blue-white shell of the lightest freshly made nuclei, a middle violet-pink shell, and a thick outer crimson shell rich in lanthanides, whose dense atoms soak up blue light and glow red.
+- Filaments and clumps ride the shell like smoke in a wind tunnel, and 120,000 amber-gold sparks inside the ejecta mark where gold and platinum capture neutrons and freeze in.
+- A narrow jet of 30,000 streaks bursts from the poles about a second after the flash and punches through the red shell; an overlay tints every knot by element group, blue for light r-process nuclei, red for lanthanides, gold for precious metals.
+
+#### THE HONEST PHYSICS - WHAT IS REAL AND WHAT IS SCALED
+- Real values: each star has about 1.4 solar masses in a sphere roughly 24 km across, and the inspiral speeds up because gravitational waves carry away orbital energy.
+- Ejecta leaves at 0.1 to 0.3 times the speed of light, and the total heavy-element output is several Earth masses, including gold and platinum.
+- Time is compressed: the shell expands over tens of minutes on screen while a readout counts real seconds to days. Sizes are magnified so both cores stay visible, while the ratio of core size to orbit stays true; colours come from a simplified blackbody and composition map.
+
+#### MOTION IN MANY SYSTEMS
+- The cores orbit once every 1.2 seconds at the start and accelerate to a blur at contact; the background star field ripples every orbital cycle.
+- Spiral arms stream outward and wind tighter continuously, with knots drifting, colliding and glowing as they compress.
+- After the merge the shell layers expand at different speeds, the blue layer racing ahead and the red layer lagging, so the colour pattern changes over 60 seconds.
+- The jet flickers as it breaks out, the remnant wobbles every 0.5 seconds, and gold sparks twinkle inside the red shell.
+- A long tidal tail of 40,000 knots unspools across the frame over 90 seconds.
+
+#### LIVING DETAIL AND SCALE
+- A scale readout, off by default, shows the 24 km cores against a 100 km line and notes that the whole violent event would fit inside a single mountain.
+- Gold sparks carry short trails so each reads as an individual grain, and a readout counts the Earth masses of gold formed as the shell expands.
+- The same readout names the gold in a wedding ring and the gold in the fireball side by side, so the viewer holds the scale in one thought.
+
+#### CONTROLS AND CAMERAS
+- Compact controls only: time around the merger, from 1.5 seconds before to 7 days after on a smart timeline, jet on or off, composition view, scale readout, and photo mode.
+- Camera presets: inspiral hero, orbital plane skimming the tidal arms, merger close-up, shell flythrough inside the blue layer, jet chase from the pole and a distant wide view.
+- Orbit, pan and zoom work immediately with soft inertia; reset returns to the exact opening inspiral view.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Ejecta knots are one instanced mesh animated in the vertex shader from seeded orbital parameters; the shell is three translucent shader spheres with flow noise.
+- The star field ripple is a vertex-shader distortion on one point cloud, driven by the current orbital frequency, and costs almost nothing.
+- LOD tiers: far draws the shell as pure shader spheres, mid adds 120,000 knots, near adds filaments and gold trails inside the shell.
+- Pixel ratio is capped at 2. The quality selector cuts knot counts, filament octaves and star field density before it ever cuts the composition colour bands or the inspiral motion.
+- Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: the violent birth of half the periodic table, close enough to feel in your teeth.

@@ -1,0 +1,47 @@
+Create a maximum-ambition Three.js orbital spectacle seen from 400 kilometers above Earth: a tall aurora curtain standing on the black curved limb of the planet, green at its base and violet-red at its crown, with a city-lit coast and a thunderstorm far below, and a station truss with a robotic arm crossing the near foreground. This must not be a green glow painted behind mountains, an aurora skybox, a photograph on a sphere, an Earth wrapped in blurry noise, or a screensaver ribbon. It is the view from a station window, and the light is the air itself, moving.
+
+The goal is countable: three aurora curtains built from 1,800 shader ribbons carrying 90,000 streaks, a night side with 12,000 town lights and a moving terminator, and one storm cell flashing every few seconds. The signature system is the aurora: rays that stand along magnetic field lines, brighten at their feet, ripple sideways in waves, and fade from a green edge through yellow-green to a deep red top. The signature material is Earth's thin skin of air seen edge-on: a hard blue limb line fading to black, an olive airglow band beneath it, and a soft scattering glow where the sun grazes the horizon. Protect both above everything.
+
+If you use Three.js, add an import map before the module script mapping "three" and "three/addons/" to the same pinned version, and import only via those names. Everything procedural; no external assets, images or models.
+
+#### FIRST FRAME - A CURTAIN OF LIGHT OVER THE BLACK EDGE
+- Open from just outside the station truss looking down at the limb: the planet's curved horizon runs across the lower half, a thin blue line at its edge, and the aurora stands above it from left to centre like a slow waterfall of light.
+- The curtain leans with perspective and is made of vertical rays: dense green along its lower edge at about 110 km, pale yellow-green above, then fading through crimson into a deep red crown near 300 km.
+- Right of centre the sunlit limb glows pale blue with the terminator cutting across it; left and below, the night side carries webs of amber city light along a coast and one storm cluster flashing white-blue inside a cloud deck.
+- The foreground is the station: a lattice truss across the top right corner, a folded radiator, a docked capsule, and a long robotic arm with a camera at its tip, lit by sunlight on one side and blue Earthshine on the other. No menus, no title, no loading screen, no reveal.
+
+#### THE AURORA - AIR AGLOW ALONG MAGNETIC LINES
+- Each curtain is a set of flat ribbons aligned to the local magnetic field, so rays stand nearly vertical and converge gently toward the polar horizon.
+- Colour is driven by altitude: green oxygen light at 557.7 nm low down, red oxygen light at 630.0 nm high up, and a thin violet-blue nitrogen fringe at 391.4 nm along the bright lower edge.
+- Rays brighten at their feet in pulses 1 to 3 seconds long, and a brightness wave travels sideways along each curtain every 8 to 14 seconds, so the display looks like a flag in a slow wind.
+- Curtains overlap and cross, weaving bright vertical ropes in the fold, then thinning into hanging rays; a faint red glow sits above them like a softer echo.
+
+#### EARTH FROM 400 KILOMETERS - THE THIN HABITABLE LINE
+- The limb is razor thin: a bright blue line from Rayleigh scattering, a dim olive airglow shell just above it, and a rise from blue to black within two degrees of arc.
+- The night side carries city lights in chains along coasts and rivers, bright cores fading into scattered dots inland, with a few offshore platforms and shipping lanes.
+- Ocean shows moonlit texture, cloud systems turn in visible swirls, and the terminator is a soft red-brown band where sunset is happening right now.
+- The storm cell flashes white-blue from inside its cloud deck and fades over half a second; a tiny satellite crosses the lower limb with one quick point of sunlight.
+
+#### MOTION IN MANY SYSTEMS
+- The aurora pulses at its feet every 1 to 3 seconds and sends a sideways bright wave along each curtain every 8 to 14 seconds.
+- Earth turns under the station at 7.66 km/s, so the terminator and city grids slide through the frame in about 45 seconds.
+- The station drifts forward, and the robotic arm slowly changes its pose over 60 seconds while its camera tracks the aurora.
+- Cloud systems churn in 30 second cycles, storm flashes fire every 3 to 5 seconds, airglow pulses on a 20 second cycle, and a faint meteor crosses every 15 seconds.
+- Sun glint sweeps across the ocean as the view turns, sliding through the cloud gaps.
+
+#### LIVING DETAIL AND SCALE
+- The station is the witness: the arm camera follows the aurora, a status light blinks on the truss, and a docked capsule shows hand rails and stitched insulation blankets.
+- Experiment boxes and cable bundles on the nearest truss are readable at close range, tiny against the planet below.
+- The aurora reaches 300 km, only about 40 times higher than the station, yet it spans half the sky, which shows how thin the air really is.
+
+#### CONTROLS AND CAMERAS
+- Compact controls only: aurora activity, solar wind strength that pushes the curtain toward the equator, terminator position, station drift, and photo mode.
+- Camera presets: truss hero, inside the curtain, limb at 120 km, night city view, polar oval from above and the arm camera.
+- Orbit, pan and zoom work immediately with soft inertia; reset returns to the exact opening view along the truss.
+
+#### PERFORMANCE AS A FIRST-CLASS FEATURE
+- Aurora ribbons are merged geometry driven in the vertex shader with layered noise for ray structure; 90,000 streaks are GPU points, never separate meshes.
+- Earth is one sphere with a day-night shader blending city lights, clouds, ocean gloss and the scattering limb; airglow is one thin shell.
+- LOD tiers: far draws three simplified curtains and one scattering shell, mid adds rays and city clusters, near adds ray detail and the nitrogen fringe.
+- Pixel ratio is capped at 2. The quality selector cuts streaks, city clusters, cloud noise octaves and storm detail before it ever cuts aurora colour layering or the thin blue limb.
+- Smooth on a modern laptop, devicePixelRatio clamped to 2. The outcome: the oldest light show on Earth, seen from the one place quiet enough to hear it.
